@@ -4,7 +4,7 @@
 export const perfil = {
   nombre: "Miguel Ángel Vélez Martínez",
   nombreCorto: "Miguel Vélez",
-  rol: "Ingeniero en Informática · Desarrollador Full Stack",
+  rol: "Ingeniero en Informática · Desarrollador Backend y Datos",
   ubicacion: "Caldas, Antioquia, Colombia",
   email: "miguevelez0307@gmail.com",
   github: "https://github.com/Migue-Velez",
@@ -12,22 +12,23 @@ export const perfil = {
   linkedin: "https://www.linkedin.com/in/miguel-velez-martinez/",
   linkedinTexto: "linkedin.com/in/miguel-velez-martinez",
   gancho:
-    "Construyo software de punta a punta apoyado en agentes de IA: desde la lógica y los datos del backend hasta una interfaz que la gente entiende.",
+    "Diseño la lógica que hay detrás de una aplicación: APIs, bases de datos y reglas de negocio que mantienen los datos correctos, seguros y listos para usarse.",
   sobreMi: [
-    "Soy Ingeniero en Informática de Unilasallista y desarrollo software full stack. Apoyado en agentes de IA, llevo un producto desde la lógica y las conexiones del backend hasta las peticiones del frontend y una UI/UX cuidada.",
-    "Me muevo con la misma soltura en bases de datos relacionales y no relacionales: PostgreSQL y MongoDB en local, y Supabase, Firebase y Atlas en la nube.",
-    "Me identifica la clean architecture y una prioridad sencilla: que el sistema funcione correctamente para el cliente. Por eso reviso y pruebo todo lo que generan los agentes antes de dar mi aprobación.",
+    "Soy Ingeniero en Informática de Unilasallista, enfocado en el desarrollo backend y en los datos: APIs REST, modelado de bases de datos, reglas de negocio en el servidor e integración con servicios externos.",
+    "Trabajo con bases de datos relacionales y no relacionales: PostgreSQL y MongoDB en local, y Supabase, Firebase y Atlas en la nube. También limpio, transformo y migro datos: en CORANTIOQUIA depuré más de 45.000 registros con Power Query y migré más de 115 planes con scripts de Python.",
+    "La carrera me dio además bases en redes, servidores, contenedores y nube, y puedo llevar una idea hasta el frontend cuando el producto lo necesita.",
+    "Me identifica la clean architecture y una prioridad sencilla: que el sistema funcione correctamente para el cliente. Me apoyo en agentes de IA, y por eso reviso y pruebo todo lo que generan antes de dar mi aprobación.",
   ],
 };
 
 export const terminal = [
   { comando: "whoami", salida: "Miguel Ángel Vélez Martínez" },
-  { comando: "cat rol.txt", salida: "Ingeniero en Informática · Desarrollador Full Stack" },
+  { comando: "cat rol.txt", salida: "Ingeniero en Informática · Desarrollador Backend y Datos" },
   {
     comando: "ls stack/",
-    salida: "html  css  javascript  typescript  next.js  python  postgresql  mongodb  supabase  firebase  docker",
+    salida: "python  sql  typescript  javascript  next.js  postgresql  mongodb  supabase  firebase  docker",
   },
-  { comando: "cat enfoque.txt", salida: "clean architecture + agentes de IA, y que funcione para el cliente" },
+  { comando: "cat enfoque.txt", salida: "lógica clara, datos confiables y que funcione para el cliente" },
 ];
 
 type Logro = { valor: string; titulo: string; detalle: string; herramienta: string };
@@ -93,43 +94,78 @@ export const experiencia: Experiencia[] = [
 // Pendiente: demo de cómo funciona cada proyecto.
 export const proyectos = [
   {
-    nombre: "Citea",
-    resumen:
-      "SaaS y marketplace de citas para barberías, peluquerías y spas: agenda, reservas y gestión del negocio.",
-    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
-  },
-  {
     nombre: "InvestFlow",
+    tipo: "Proyecto propio · desplegado en Vercel",
     resumen:
       "Aplicación para seguir un portafolio de inversiones en dólares y pesos colombianos a partir de los extractos del bróker.",
-    stack: ["Next.js", "TypeScript", "Go", "Supabase", "Vercel"],
+    puntos: [
+      "API REST en Go que valida el token JWT en cada petición; con la seguridad a nivel de fila (RLS) de PostgreSQL, cada usuario ve solo sus datos.",
+      "Reglas de negocio en el servidor: una venta no supera lo que se tenía ese día y ningún saldo queda negativo.",
+      "Precios y TRM desde APIs externas, con caché en la base de datos para no descargar dos veces lo mismo.",
+      "Funciones SQL, transacciones, migraciones versionadas y un cierre diario programado.",
+    ],
+    stack: ["Go", "PostgreSQL", "Supabase", "Next.js", "TypeScript"],
+  },
+  {
+    nombre: "Citea",
+    tipo: "Proyecto en equipo · en desarrollo",
+    resumen:
+      "SaaS y marketplace de citas para barberías, peluquerías y spas: agenda, reservas y gestión del negocio, con cuatro roles.",
+    puntos: [
+      "Participé en las decisiones clave del modelo de datos en PostgreSQL, alineadas con la lógica del negocio.",
+      "Monté la integración continua con GitHub Actions: tipos, linter, reglas de las migraciones y pruebas de seguridad por rol.",
+      "Dejé el entorno local reproducible con Docker, separado de producción.",
+    ],
+    stack: ["PostgreSQL", "Supabase", "Docker", "GitHub Actions", "Next.js", "TypeScript"],
   },
 ];
 
-type Habilidad = { grupo: string; items: string[]; nota?: string; ancho?: boolean };
+type Habilidad = { grupo: string; items: string[]; nota?: string };
 
 export const habilidades: Habilidad[] = [
   {
-    grupo: "Desarrollo web",
-    items: ["HTML", "CSS", "JavaScript", "TypeScript", "Next.js", "APIs REST", "UI/UX", "Clean architecture"],
-    ancho: true,
+    grupo: "Backend",
+    items: [
+      "APIs REST",
+      "Lógica de negocio",
+      "Validación en servidor",
+      "Autenticación JWT",
+      "Control de acceso por rol",
+      "Integración de APIs",
+      "Tareas programadas",
+      "Clean architecture",
+    ],
   },
   {
     grupo: "Bases de datos",
-    items: ["PostgreSQL", "SQL", "MongoDB", "Supabase", "Firebase", "MongoDB Atlas"],
+    items: [
+      "PostgreSQL",
+      "SQL",
+      "Modelado de datos",
+      "Funciones y transacciones",
+      "Migraciones",
+      "MongoDB",
+      "MongoDB Atlas",
+      "Supabase",
+      "Firebase",
+    ],
     nota: "Relacionales y no relacionales, en local y en la nube.",
   },
   {
-    grupo: "Python y automatización",
-    items: ["Python", "Automatización de procesos y datos", "Power Automate", "Power Query", "Excel avanzado"],
+    grupo: "Datos y automatización",
+    items: ["Python", "Limpieza y migración de datos", "Power Query (ETL)", "Power Automate", "Excel avanzado"],
+  },
+  {
+    grupo: "Lenguajes y web",
+    items: ["Python", "TypeScript", "JavaScript", "Next.js", "HTML", "CSS"],
+  },
+  {
+    grupo: "Infraestructura",
+    items: ["Git · GitHub", "GitHub Actions", "Docker", "Kubernetes", "AWS S3", "Windows Server", "Linux Ubuntu"],
   },
   {
     grupo: "Agentes de IA",
     items: ["Claude", "ChatGPT", "Ingeniería de prompts y de contexto", "Spec-driven development", "Flujos agénticos", "MCP"],
-  },
-  {
-    grupo: "Infraestructura",
-    items: ["Git · GitHub", "Docker", "Kubernetes", "AWS S3", "Windows Server", "Linux Ubuntu"],
   },
 ];
 
@@ -138,13 +174,35 @@ export const formacion = [
     titulo: "Ingeniero en Informática",
     lugar: "Corporación Universitaria Unilasallista",
     fechas: "2022 – 2026",
-    nota: "Honor al Mérito, con promedio acumulado de 4.5, y Reconocimiento a la Excelencia Académica por el mejor promedio del programa en 2025 (4.6).",
+    nota: "Graduado en noviembre de 2026.",
   },
   {
     titulo: "Python: de principiante a avanzado",
     lugar: "Udemy",
     fechas: "2025",
-    nota: "",
+    nota: "Curso de junio a noviembre de 2025.",
+  },
+];
+
+// Datos tomados de las resoluciones del Consejo Académico.
+export const reconocimientos = [
+  {
+    valor: "4.5",
+    unidad: "promedio acumulado de la carrera",
+    titulo: "Honor al Mérito",
+    detalle:
+      "Distinción de grado de Ingeniería en Informática por excelente desempeño académico, sentido de pertenencia y calidad humana.",
+    fecha: "Octubre de 2026",
+    resolucion: "Resolución CA-1401",
+  },
+  {
+    valor: "4.6",
+    unidad: "promedio del año 2025",
+    titulo: "Reconocimiento a la Excelencia Académica",
+    detalle:
+      "Por el mejor promedio del programa de Ingeniería en Informática en 2025. Se concede una vez al año a un estudiante por programa.",
+    fecha: "Abril de 2026",
+    resolucion: "Resolución CA-1360",
   },
 ];
 

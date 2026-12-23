@@ -9,13 +9,14 @@ import {
   proyectos,
   habilidades,
   formacion,
+  reconocimientos,
   idiomas,
 } from "@/lib/cv";
 
 const nav = [
   { href: "#sobre-mi", texto: "Sobre mí" },
-  { href: "#experiencia", texto: "Experiencia" },
   { href: "#proyectos", texto: "Proyectos" },
+  { href: "#experiencia", texto: "Experiencia" },
   { href: "#habilidades", texto: "Habilidades" },
   { href: "#contacto", texto: "Contacto" },
 ];
@@ -114,9 +115,10 @@ export default function Inicio() {
               <Image
                 src="/foto.jpg"
                 alt="Foto de Miguel Ángel Vélez Martínez"
-                width={144}
-                height={144}
-                className="h-36 w-36 rounded-full border-2 border-accent/40 object-cover"
+                width={1000}
+                height={1500}
+                sizes="(min-width: 768px) 288px, 256px"
+                className="h-auto w-64 rounded-2xl border border-accent/40 shadow-[0_0_60px_-15px_rgba(56,189,248,0.35)] md:w-72"
               />
               <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted">
                 {perfil.sobreMi.map((p) => (
@@ -129,9 +131,45 @@ export default function Inicio() {
             </Reveal>
           </section>
 
+          {/* Proyectos */}
+          <section id="proyectos">
+            <Titulo numero="02">Proyectos</Titulo>
+            <div className="grid gap-5 md:grid-cols-2">
+              {proyectos.map((p, i) => (
+                <Reveal key={p.nombre} retraso={i * 100} className="h-full">
+                  {/* Se comporta como botón (sin selección de texto, crece y se hunde al
+                      pulsar); todavía no abre nada: la demo de cada proyecto está pendiente. */}
+                  <article className="group flex h-full cursor-pointer select-none flex-col rounded-xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-accent/60 hover:shadow-[0_18px_50px_-20px_rgba(56,189,248,0.55)] active:translate-y-0 active:scale-[0.99]">
+                    <p className="font-mono text-xs text-muted">proyecto_{String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-3 text-xl font-semibold transition-colors group-hover:text-accent">
+                      {p.nombre}
+                    </h3>
+                    <p className="mt-1 font-mono text-xs text-mint">{p.tipo}</p>
+                    <p className="mt-3 leading-relaxed text-muted">{p.resumen}</p>
+                    <ul className="mt-4 flex-1 space-y-2.5 text-sm text-muted">
+                      {p.puntos.map((punto) => (
+                        <li key={punto} className="flex gap-3 leading-relaxed">
+                          <span className="mt-0.5 font-mono text-xs text-mint">▸</span>
+                          <span>{punto}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {p.stack.map((s) => (
+                        <li key={s} className="rounded-md bg-accent/10 px-2 py-1 font-mono text-xs text-accent">
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
           {/* Experiencia */}
           <section id="experiencia">
-            <Titulo numero="02">Experiencia</Titulo>
+            <Titulo numero="03">Experiencia</Titulo>
             <ol className="relative space-y-12 border-l border-line pl-8">
               {experiencia.map((e) => (
                 <li key={e.cargo} className="relative">
@@ -179,39 +217,12 @@ export default function Inicio() {
             </ol>
           </section>
 
-          {/* Proyectos */}
-          <section id="proyectos">
-            <Titulo numero="03">Proyectos</Titulo>
-            <div className="grid gap-5 md:grid-cols-2">
-              {proyectos.map((p, i) => (
-                <Reveal key={p.nombre} retraso={i * 100} className="h-full">
-                  {/* Se comporta como botón (sin selección de texto, crece y se hunde al
-                      pulsar); todavía no abre nada: la demo de cada proyecto está pendiente. */}
-                  <article className="group flex h-full cursor-pointer select-none flex-col rounded-xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-accent/60 hover:shadow-[0_18px_50px_-20px_rgba(56,189,248,0.55)] active:translate-y-0 active:scale-[0.99]">
-                    <p className="font-mono text-xs text-muted">proyecto_{String(i + 1).padStart(2, "0")}</p>
-                    <h3 className="mt-3 text-xl font-semibold transition-colors group-hover:text-accent">
-                      {p.nombre}
-                    </h3>
-                    <p className="mt-3 flex-1 leading-relaxed text-muted">{p.resumen}</p>
-                    <ul className="mt-5 flex flex-wrap gap-2">
-                      {p.stack.map((s) => (
-                        <li key={s} className="rounded-md bg-accent/10 px-2 py-1 font-mono text-xs text-accent">
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-
           {/* Habilidades */}
           <section id="habilidades">
             <Titulo numero="04">Habilidades</Titulo>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {habilidades.map((h, i) => (
-                <Reveal key={h.grupo} retraso={i * 80} className={h.ancho ? "sm:col-span-2" : ""}>
+                <Reveal key={h.grupo} retraso={i * 80} className="h-full">
                   <div className="h-full rounded-xl border border-line p-6">
                     <h3 className="font-mono text-sm text-mint">{h.grupo}</h3>
                     {h.nota && <p className="mt-2 text-sm text-muted">{h.nota}</p>}
@@ -230,7 +241,7 @@ export default function Inicio() {
 
           {/* Formación */}
           <section id="formacion">
-            <Titulo numero="05">Formación</Titulo>
+            <Titulo numero="05">Formación y reconocimientos</Titulo>
             <div className="grid gap-5 sm:grid-cols-2">
               {formacion.map((f) => (
                 <Reveal key={f.titulo}>
@@ -238,11 +249,34 @@ export default function Inicio() {
                     <p className="font-mono text-xs uppercase tracking-widest text-accent">{f.fechas}</p>
                     <h3 className="mt-2 text-xl font-semibold">{f.titulo}</h3>
                     <p className="text-muted">{f.lugar}</p>
-                    {f.nota && <p className="mt-3 text-sm text-mint">★ {f.nota}</p>}
+                    {f.nota && <p className="mt-3 text-sm text-muted">{f.nota}</p>}
                   </div>
                 </Reveal>
               ))}
             </div>
+            <h3 className="mb-5 mt-10 font-mono text-sm text-mint">★ Reconocimientos</h3>
+            <ul className="grid gap-5 sm:grid-cols-2">
+              {reconocimientos.map((r) => (
+                <li key={r.titulo}>
+                  <Reveal className="h-full">
+                    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface p-6">
+                      <span className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-accent to-mint" />
+                      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span className="bg-gradient-to-r from-accent to-mint bg-clip-text font-mono text-4xl font-semibold leading-none text-transparent">
+                          {r.valor}
+                        </span>
+                        <span className="text-sm text-muted">{r.unidad}</span>
+                      </p>
+                      <h4 className="mt-4 text-xl font-semibold">{r.titulo}</h4>
+                      <p className="mt-2 flex-1 leading-relaxed text-muted">{r.detalle}</p>
+                      <p className="mt-4 font-mono text-xs text-accent">
+                        {r.fecha} · {r.resolucion}
+                      </p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* Contacto */}

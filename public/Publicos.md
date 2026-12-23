@@ -4,4 +4,4 @@ Archivos estáticos servidos tal cual desde la raíz del sitio.
 
 | Archivo | Qué es |
 |---|---|
-| `foto.jpg` | Foto de Miguel, extraída del CV visual. Es pequeña (baja resolución): conviene reemplazarla por una de al menos 400×400 px. |
+| `foto.jpg` | Foto de «Sobre mí»: recorte vertical 2:3 de 1000×1500 px, centrado en la persona. |

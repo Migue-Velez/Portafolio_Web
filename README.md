@@ -1,7 +1,7 @@
 # portafolio-app
 
 Portafolio web de una página de Miguel Ángel Vélez Martínez (Ingeniero en Informática,
-desarrollador full stack). Next.js 16 (App Router) + React 19 + Tailwind CSS 4, pensado para
+desarrollador backend y datos). Next.js 16 (App Router) + React 19 + Tailwind CSS 4, pensado para
 desplegar en Vercel. Página estática: sin base de datos ni variables de entorno.
 
 ## Uso
@@ -26,6 +26,9 @@ npm run lint    # ESLint
 | `public/` | Archivos estáticos (la foto). Ver `public/Publicos.md`. |
 | `iniciar.bat` | Comando para levantar el portafolio en local (puerto 3005) y abrirlo en el navegador. |
 | `detener.bat` | Detiene el portafolio local: cierra el proceso que escucha en el puerto 3005. |
+| `.github/` | Integración continua (linter y compilación) y Dependabot. Ver `.github/GitHub.md`. |
+| `.npmrc` | No ejecuta scripts de instalación de las dependencias. |
+| `.gitattributes` | Fines de línea: LF en todo, CRLF en los `.bat`. |
 | `AGENTS.md` | Aviso de Next.js para agentes de IA: esta versión tiene cambios y hay que leer `node_modules/next/dist/docs/` antes de programar. Lo regenera `next dev`. |
 | `next.config.ts`, `tsconfig.json`, `eslint.config.mjs` | Configuración generada por `create-next-app`. |
 

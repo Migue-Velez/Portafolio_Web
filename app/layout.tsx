@@ -6,9 +6,9 @@ const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] }
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Miguel Vélez · Desarrollador Full Stack",
+  title: "Miguel Vélez · Desarrollador Backend y Datos",
   description:
-    "Portafolio de Miguel Ángel Vélez Martínez, Ingeniero en Informática y desarrollador full stack apoyado en agentes de IA.",
+    "Portafolio de Miguel Ángel Vélez Martínez, Ingeniero en Informática enfocado en desarrollo backend, bases de datos y lógica de negocio.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
