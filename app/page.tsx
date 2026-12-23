@@ -69,7 +69,7 @@ export default function Inicio() {
                 <span className="h-2 w-2 rounded-full bg-mint" />
                 Disponible para nuevos retos
               </p>
-              <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+              <h1 className="font-nombre text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
                 Miguel Ángel
                 <br />
                 <span className="bg-gradient-to-r from-accent to-mint bg-clip-text text-transparent">

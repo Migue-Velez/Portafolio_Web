@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* Paleta: azul marino del CV llevado a oscuro, con cian y menta de acento. */
+/* Paleta: azul marino del CV llevado a oscuro, con cian y menta de acento.
+   `--font-nombre` es solo para el nombre grande del inicio. */
 @theme inline {
   --color-bg: #060e1a;
   --color-surface: #0c1929;
@@ -11,6 +12,7 @@
   --color-mint: #6ee7b7;
   --font-sans: var(--font-grotesk);
   --font-mono: var(--font-jetbrains);
+  --font-nombre: var(--font-onest);
 }
 
 html {
